@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grilă Admitere Masterat CSIE 4 — 90 întrebări</title>
+<style>
+  :root{
+    --bg:#EDEFF4; --card:#FFFFFF; --ink:#141A2E; --muted:#5B6478;
+    --accent:#1F3C88; --accent-soft:#E5EAF7; --gold:#B8860B;
+    --ok:#0E7A4F; --ok-bg:#E7F5EE; --bad:#B3362B; --bad-bg:#FBEBE9;
+    --code-bg:#10141F; --code-tx:#D7DEED; --line:#D9DDE7;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  header.hero{background:var(--ink);color:#fff;padding:28px 20px 22px;border-bottom:4px solid var(--gold)}
+  .hero-in{max-width:1200px;margin:0 auto}
+  .hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9FB0D8}
+  h1{font-size:clamp(20px,3.2vw,30px);font-weight:800;margin-top:6px;letter-spacing:-.01em}
+  .hero-sub{color:#B9C2D8;font-size:14px;margin-top:6px}
+  .toolbar{position:sticky;top:0;z-index:40;background:rgba(237,239,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 20px}
+  .toolbar-in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .tabs,.chips{display:flex;gap:6px;flex-wrap:wrap}
+  .tab,.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .spacer{flex:1}
+  .score{font-family:var(--mono);font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;white-space:nowrap}
+  .score b{color:var(--ok)} .score i{color:var(--bad);font-style:normal}
+  .btn-reset{border:1px solid var(--bad);color:var(--bad);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-reset:hover{background:var(--bad);color:#fff}
+  .btn-sim{border:1px solid var(--accent);color:#fff;background:var(--accent);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-sim:hover{filter:brightness(1.1)}
+  .opt.chosen{border-color:var(--accent);background:var(--accent-soft)} .opt.chosen .lt{color:var(--accent)}
+  .bub.ans{background:#C9D3EC;border-color:#9FB0D8;color:#33415C}
+  .wrap{max-width:1200px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+  aside.sheet{position:sticky;top:64px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .sheet h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+  .sheet .grp{margin-bottom:10px}
+  .sheet .grp span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .bubbles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:4px}
+  .bub{width:26px;height:26px;border-radius:50%;border:1.5px solid #A9B1C4;background:#fff;font-family:var(--mono);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer}
+  .bub:hover{border-color:var(--accent)}
+  .bub.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .bub.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+  .legend{display:flex;gap:10px;font-size:11px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .nota{margin-top:12px;background:var(--accent-soft);border-radius:8px;padding:10px;font-family:var(--mono);font-size:12px;text-align:center;color:var(--accent);font-weight:700}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;scroll-margin-top:80px}
+  .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .qnum{font-family:var(--mono);font-weight:800;font-size:15px;color:var(--accent)}
+  .badge{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:2px 8px;text-transform:uppercase}
+  .b-exam{background:var(--accent-soft);color:var(--accent)}
+  .b-C{background:#EAF3EC;color:#2C6E49}.b-Cpp{background:#EDEAF6;color:#4A3E8E}
+  .b-Java{background:#FBF1E3;color:#9A5B13}.b-SQL{background:#E7F0F5;color:#1C5D7A}
+  .qtext{font-size:14.5px;font-weight:600;margin-bottom:10px}
+  pre.code{background:var(--code-bg);color:var(--code-tx);font-family:var(--mono);font-size:12.5px;line-height:1.55;border-radius:8px;padding:14px 16px;overflow-x:auto;margin-bottom:12px;border-left:3px solid var(--gold)}
+  .filenote{font-family:var(--mono);font-size:12px;background:#FFF8E6;border:1px dashed var(--gold);border-radius:6px;padding:8px 12px;margin-bottom:10px;color:#6B5108}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#FAFBFD;border-radius:8px;padding:10px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--ink);width:100%}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt .lt{font-family:var(--mono);font-weight:800;color:var(--muted);min-width:16px}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)} .opt.correct .lt{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)} .opt.wrong .lt{color:var(--bad)}
+  .opt.dim{opacity:.55}
+  .opt code, .qtext code, .exp code{font-family:var(--mono);font-size:.93em;background:#EEF1F7;border-radius:4px;padding:1px 4px}
+  .exp{margin-top:12px;border-left:3px solid var(--ok);background:var(--ok-bg);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13.5px;display:none}
+  .exp.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+  .exp .verdict{font-family:var(--mono);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .exp.show{display:block}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:14px}
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    aside.sheet{position:static;order:-1}
+    .bubbles{grid-template-columns:repeat(10,1fr)}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .qcard{transition:box-shadow .15s}.qcard:target{box-shadow:0 0 0 3px var(--gold)}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-eyebrow">ASE București · Cibernetică, Statistică și Informatică Economică · Admitere masterat</div>
+    <h1>Antrenament CSIE 4 — 274 de grile (C · C++ · Java · SQL)</h1>
+    <div class="hero-sub">Alege răspunsul → primești verdictul și explicația. Grile originale în stilul examenului (C/C++/Java rulate pentru verificare, plus SQL). Lipește-ți cele 90 oficiale în lista Q și apar automat tab-urile pe ani.</div>
+  </div>
+</header>
+<div class="toolbar"><div class="toolbar-in">
+  <div class="tabs" id="examTabs"></div>
+  <div class="chips" id="subjChips"></div>
+  <div class="spacer"></div>
+  <div class="score" id="scoreBox"></div>
+  <select id="examMins" class="score" style="cursor:pointer" title="Durată simulare"><option value="60">60 min</option><option value="90" selected>90 min</option><option value="120">120 min</option></select>
+  <button class="btn-sim" id="simBtn" onclick="startExam()">▶ Simulare examen</button>
+  <button class="btn-reset" onclick="resetAll()">Resetează</button>
+</div></div>
+<div class="toolbar" id="examBar" style="display:none"><div class="toolbar-in">
+  <b style="font-family:var(--mono);color:var(--accent);letter-spacing:.06em">SIMULARE EXAMEN</b>
+  <span class="score" id="examTimer">00:00</span>
+  <span class="spacer"></span>
+  <span class="score" id="examProgress"></span>
+  <button class="btn-sim" onclick="submitExam()">Termină &amp; vezi rezultatul</button>
+  <button class="btn-reset" onclick="exitExam()">Ieși</button>
+</div></div>
+<div class="wrap">
+  <aside class="sheet">
+    <h3>Foaie de răspuns</h3>
+    <div id="sheetGrids"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#fff;border:1.5px solid #A9B1C4"></span>necompletat</span>
+      <span><span class="dot" style="background:var(--ok)"></span>corect</span>
+      <span><span class="dot" style="background:var(--bad)"></span>greșit</span>
+    </div>
+    <div class="nota" id="notaBox">0 × 3p = 0p</div>
+  </aside>
+  <main id="list"></main>
+</div>
+<script>
+const R = String.raw;
+const Q = [
+{e:"Antrenament",n:1,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=5,b=2; printf(\"%d %.2f\\n\", a/b, (float)a/b); return 0; }",o:["2 2.50", "2.5 2.50", "2 2.00", "3 2.50"],a:0,x:"a/b e impartire intreaga (2); (float)a/b converteste inainte de impartire => 2.50."},
+{e:"Antrenament",n:2,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int x = 2 + 3 * 4; printf(\"%d\\n\", x); return 0; }",o:["14", "20", "24", "9"],a:0,x:"Inmultirea are prioritate: 3*4=12, apoi +2 => 14."},
+{e:"Antrenament",n:3,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 6 & 3); return 0; }",o:["2", "7", "5", "6"],a:0,x:"6=110, 3=011, SI pe biti => 010 = 2."},
+{e:"Antrenament",n:4,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 6 | 1); return 0; }",o:["7", "6", "1", "0"],a:0,x:"6=110, 1=001, SAU pe biti => 111 = 7."},
+{e:"Antrenament",n:5,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 5 ^ 3); return 0; }",o:["6", "2", "8", "7"],a:0,x:"5=101, 3=011, XOR => 110 = 6."},
+{e:"Antrenament",n:6,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 1 << 4); return 0; }",o:["16", "8", "32", "4"],a:0,x:"1 deplasat 4 pozitii la stanga = 2^4 = 16."},
+{e:"Antrenament",n:7,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ unsigned char x=0xF0; printf(\"%d\\n\", x>>4); return 0; }",o:["15", "240", "16", "1"],a:0,x:"0xF0=11110000; deplasat 4 la dreapta => 00001111 = 15."},
+{e:"Antrenament",n:8,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 17 % 5); return 0; }",o:["2", "3", "1", "0"],a:0,x:"17 = 3*5 + 2, deci restul e 2."},
+{e:"Antrenament",n:9,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=17; printf(\"%s\\n\", (n%2==0)?\"par\":\"impar\"); return 0; }",o:["impar", "par", "1", "0"],a:0,x:"17%2=1 (fals la ==0), deci ramura falsa: \"impar\"."},
+{e:"Antrenament",n:10,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=0,b=5; if(a && (b=10)) ; printf(\"%d\\n\", b); return 0; }",o:["5", "10", "0", "1"],a:0,x:"a==0 => &&e fals pe scurtcircuit, partea a doua NU se evalueaza, deci b ramane 5."},
+{e:"Antrenament",n:11,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char s[]=\"hello\"; printf(\"%d\\n\",(int)sizeof(s)); return 0; }",o:["6", "5", "7", "4"],a:0,x:"Tabloul include '\\0', deci \"hello\" ocupa 6 octeti."},
+{e:"Antrenament",n:12,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char c='A'; printf(\"%d\\n\", c+1); return 0; }",o:["66", "65", "1", "A"],a:0,x:"'A'=65 in ASCII; 65+1=66 (afisat ca int)."},
+{e:"Antrenament",n:13,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int i=3; int j=i++; printf(\"%d %d\\n\", i, j); return 0; }",o:["4 3", "3 4", "4 4", "3 3"],a:0,x:"Post-incrementare: j primeste 3, apoi i devine 4."},
+{e:"Antrenament",n:14,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int i=3; int j=++i; printf(\"%d %d\\n\", i, j); return 0; }",o:["4 4", "4 3", "3 4", "3 3"],a:0,x:"Pre-incrementare: i devine 4 si j primeste tot 4."},
+{e:"Antrenament",n:15,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%x\\n\", 255); return 0; }",o:["ff", "255", "FF", "0xff"],a:0,x:"255 in hexazecimal (cu %x) este ff."},
+{e:"Antrenament",n:16,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%03d\\n\", 7); return 0; }",o:["007", "7", "700", "  7"],a:0,x:"%03d completeaza cu zerouri pana la 3 cifre: 007."},
+{e:"Antrenament",n:17,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int x=1; switch(x){ case 1: printf(\"A\"); case 2: printf(\"B\"); break; default: printf(\"C\"); } printf(\"\\n\"); return 0; }",o:["AB", "A", "ABC", "B"],a:0,x:"Fara break la case 1, executia 'cade' si la case 2 => AB, apoi break."},
+{e:"Antrenament",n:18,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={1,2,3,4,5}, s=0; for(int i=0;i<5;i+=2) s+=a[i]; printf(\"%d\\n\", s); return 0; }",o:["9", "15", "6", "8"],a:0,x:"i=0,2,4 => a[0]+a[2]+a[4]=1+3+5=9."},
+{e:"Antrenament",n:19,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int i=5,c=0; do{ c++; }while(i<5); printf(\"%d\\n\", c); return 0; }",o:["1", "0", "5", "6"],a:0,x:"do-while executa corpul cel putin o data inainte de test => c=1."},
+{e:"Antrenament",n:20,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int c=0; for(int i=0;i<3;i++) for(int j=0;j<2;j++) c++; printf(\"%d\\n\", c); return 0; }",o:["6", "5", "3", "2"],a:0,x:"3*2 iteratii => c=6."},
+{e:"Antrenament",n:21,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int s=0; for(int i=1;i<=5;i++){ if(i%2==0) continue; s+=i; } printf(\"%d\\n\", s); return 0; }",o:["9", "15", "6", "4"],a:0,x:"Se sar numerele pare; suma imparelor 1+3+5=9."},
+{e:"Antrenament",n:22,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=8,c=0; while(n>1){ n/=2; c++; } printf(\"%d\\n\", c); return 0; }",o:["3", "4", "2", "8"],a:0,x:"8->4->2->1: 3 impartiri => c=3."},
+{e:"Antrenament",n:23,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint f(int n){ if(n<=1) return 1; return n*f(n-1); }\nint main(){ printf(\"%d\\n\", f(4)); return 0; }",o:["24", "12", "4", "10"],a:0,x:"Factorial: 4*3*2*1=24."},
+{e:"Antrenament",n:24,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint fib(int n){ if(n<2) return n; return fib(n-1)+fib(n-2); }\nint main(){ printf(\"%d\\n\", fib(6)); return 0; }",o:["8", "13", "5", "6"],a:0,x:"Sirul: 0,1,1,2,3,5,8 => fib(6)=8."},
+{e:"Antrenament",n:25,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint next(){ static int c=0; return ++c; }\nint main(){ int a=next(), b=next(), c=next(); printf(\"%d%d%d\\n\", a, b, c); return 0; }",o:["123", "321", "111", "333"],a:0,x:"static isi pastreaza valoarea intre apeluri; initializarea a,b,c e stanga->dreapta => 1,2,3 => 123."},
+{e:"Antrenament",n:26,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nvoid inc(int *p){ (*p)+=10; }\nint main(){ int x=5; inc(&x); printf(\"%d\\n\", x); return 0; }",o:["15", "5", "10", "0"],a:0,x:"Se transmite adresa lui x; functia modifica valoarea prin pointer => 15."},
+{e:"Antrenament",n:27,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nvoid f(int x){ x=99; }\nint main(){ int a=1; f(a); printf(\"%d\\n\", a); return 0; }",o:["1", "99", "0", "100"],a:0,x:"Transmitere prin valoare: functia lucreaza pe o copie; a ramane 1."},
+{e:"Antrenament",n:28,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={10,20,30,40}; int *p=a+1; printf(\"%d\\n\", *(p+1)+*a); return 0; }",o:["40", "50", "30", "60"],a:0,x:"*(p+1)=a[2]=30; *a=a[0]=10; suma=40."},
+{e:"Antrenament",n:29,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={5,6,7}; printf(\"%d\\n\", *(a+2)); return 0; }",o:["7", "5", "6", "2"],a:0,x:"*(a+2) e echivalent cu a[2] = 7."},
+{e:"Antrenament",n:30,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char *s=\"ABCDEF\"; printf(\"%c%c\\n\", s[1], *(s+3)); return 0; }",o:["BD", "AC", "BC", "CD"],a:0,x:"s[1]='B', *(s+3)=s[3]='D' => BD."},
+{e:"Antrenament",n:31,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char s[]=\"abcd\"; int n=0; while(s[n]) n++; printf(\"%d\\n\", n); return 0; }",o:["4", "5", "3", "0"],a:0,x:"Bucla numara pana la '\\0': \"abcd\" are 4 caractere."},
+{e:"Antrenament",n:32,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int x=7; int *p=&x; int **q=&p; **q=20; printf(\"%d\\n\", x); return 0; }",o:["20", "7", "0", "adresa"],a:0,x:"**q dereferentiaza de doua ori pana la x si il seteaza la 20."},
+{e:"Antrenament",n:33,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nvoid sw(int*a,int*b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=1,y=2; sw(&x,&y); printf(\"%d %d\\n\", x, y); return 0; }",o:["2 1", "1 2", "2 2", "1 1"],a:0,x:"Functia interschimba valorile prin pointeri => x=2, y=1."},
+{e:"Antrenament",n:34,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ const char*v[]={\"unu\",\"doi\",\"trei\"}; printf(\"%s\\n\", v[2]); return 0; }",o:["trei", "doi", "unu", "2"],a:0,x:"v[2] este al treilea sir din tablou: \"trei\"."},
+{e:"Antrenament",n:35,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={1,2,3}; int *p=a; p[1]=50; printf(\"%d\\n\", a[1]); return 0; }",o:["50", "2", "1", "3"],a:0,x:"p pointeaza la a; p[1]=50 modifica a[1]."},
+{e:"Antrenament",n:36,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct P{ int x,y; };\nint main(){ struct P p={2,3}; struct P *q=&p; q->x+=5; printf(\"%d %d\\n\", p.x, q->y); return 0; }",o:["7 3", "2 3", "7 8", "2 8"],a:0,x:"q pointeaza la p; q->x+=5 face p.x=7; q->y=p.y=3."},
+{e:"Antrenament",n:37,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct Pt{ int x,y; };\nint main(){ struct Pt a[2]={{1,2},{3,4}}; printf(\"%d\\n\", a[1].x + a[0].y); return 0; }",o:["5", "4", "6", "3"],a:0,x:"a[1].x=3, a[0].y=2 => 5."},
+{e:"Antrenament",n:38,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\ntypedef struct{ int a,b; } Pereche;\nint main(){ Pereche p={4,6}; printf(\"%d\\n\", p.a+p.b); return 0; }",o:["10", "46", "2", "4"],a:0,x:"p.a+p.b = 4+6 = 10."},
+{e:"Antrenament",n:39,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nunion U{ int i; char c[4]; };\nint main(){ union U u; u.i=0; u.c[0]=65; printf(\"%d\\n\", u.i); return 0; }",o:["65", "0", "256", "1"],a:0,x:"Membrii unei uniuni impart memoria; pe little-endian, c[0]=65 seteaza octetul cel mai putin semnificativ => i=65."},
+{e:"Antrenament",n:40,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct S{ char c; int i; };\nint main(){ printf(\"%d\\n\", (int)sizeof(struct S)); return 0; }",o:["8", "5", "4", "2"],a:0,x:"Din cauza alinierii (padding), un char + un int ocupa de obicei 8 octeti."},
+{e:"Antrenament",n:41,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%o\\n\", 8); return 0; }",o:["10", "8", "08", "16"],a:0,x:"8 in baza 8 (octal) se scrie 10."},
+{e:"Antrenament",n:42,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\n#include <string.h>\nint main(){ printf(\"%d\\n\",(int)strlen(\"cyber\")); return 0; }",o:["5", "6", "4", "0"],a:0,x:"strlen numara caracterele fara '\\0': \"cyber\"=5."},
+{e:"Antrenament",n:43,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\n#include <string.h>\nint main(){ printf(\"%d\\n\", strcmp(\"abc\",\"abc\")==0 ? 1 : 0); return 0; }",o:["1", "0", "-1", "3"],a:0,x:"strcmp returneaza 0 pentru siruri egale, deci conditia e adevarata => 1."},
+{e:"Antrenament",n:44,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\n#include <string.h>\nint main(){ char s[20]=\"foo\"; strcat(s,\"bar\"); printf(\"%s\\n\", s); return 0; }",o:["foobar", "bar", "foo", "barfoo"],a:0,x:"strcat adauga \"bar\" dupa \"foo\" => foobar."},
+{e:"Antrenament",n:45,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\n#include <stdlib.h>\nint main(){ printf(\"%d\\n\", atoi(\"42\")+8); return 0; }",o:["50", "428", "42", "8"],a:0,x:"atoi(\"42\")=42; 42+8=50."},
+{e:"Antrenament",n:46,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct C{ static int cnt; C(){cnt++;} };\nint C::cnt=0;\nint main(){ C a,b,c; cout<<C::cnt<<endl; }",o:["3", "1", "0", "2"],a:0,x:"cnt e static (comun tuturor obiectelor); 3 constructii => 3."},
+{e:"Antrenament",n:47,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ A(){cout<<\"A\";} };\nstruct B{ B(){cout<<\"B\";} };\nstruct C{ A a; B b; C(){cout<<\"C\";} };\nint main(){ C c; cout<<endl; }",o:["ABC", "CBA", "CAB", "BAC"],a:0,x:"Membrii se construiesc in ordinea declararii (A, apoi B) inainte de corpul constructorului (C) => ABC."},
+{e:"Antrenament",n:48,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct V{ int x; V(int v):x(v){} };\nint main(){ V a(9); cout<<a.x<<endl; }",o:["9", "0", "1", "eroare"],a:0,x:"Lista de initializare seteaza x=9."},
+{e:"Antrenament",n:49,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct Cnt{ int n=0; void inc(){ n++; } };\nint main(){ Cnt c; c.inc(); c.inc(); cout<<c.n<<endl; }",o:["2", "0", "1", "3"],a:0,x:"Doua apeluri inc() incrementeaza n de la 0 la 2."},
+{e:"Antrenament",n:50,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ int a=5; int &r=a; r=10; cout<<a<<endl; }",o:["10", "5", "0", "eroare"],a:0,x:"r e alias pentru a; r=10 modifica si a."},
+{e:"Antrenament",n:51,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint f(int a,int b=10){ return a+b; }\nint main(){ cout<<f(5)<<\" \"<<f(5,1)<<endl; }",o:["15 6", "6 15", "15 15", "6 6"],a:0,x:"f(5) foloseste b=10 => 15; f(5,1)=6."},
+{e:"Antrenament",n:52,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint g(int x){ return x*2; }\ndouble g(double x){ return x+1; }\nint main(){ cout<<g(3)<<\" \"<<g(3.0)<<endl; }",o:["6 4", "6 4.0", "4 6", "6 3"],a:0,x:"g(3) alege varianta int (3*2=6); g(3.0) alege double (3.0+1=4)."},
+{e:"Antrenament",n:53,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\ntemplate<class T> T maxim(T a,T b){ return a>b?a:b; }\nint main(){ cout<<maxim(3,7)<<\" \"<<maxim('a','z')<<endl; }",o:["7 z", "7 a", "3 z", "z 7"],a:0,x:"maxim(3,7)=7; pentru char, 'z'>'a' => z."},
+{e:"Antrenament",n:54,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct V{ int x; V(int x):x(x){} V operator+(const V&o)const{ return V(x+o.x); } };\nint main(){ V a(3),b(4); cout<<(a+b).x<<endl; }",o:["7", "34", "12", "1"],a:0,x:"operator+ aduna campurile x: 3+4=7."},
+{e:"Antrenament",n:55,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v={1,2,3}; v.push_back(4); cout<<v.size()<<\" \"<<v[2]<<endl; }",o:["4 3", "3 3", "4 4", "3 4"],a:0,x:"Dupa push_back are 4 elemente; v[2]=3."},
+{e:"Antrenament",n:56,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s=\"hello\"; s+=\" world\"; cout<<s.size()<<endl; }",o:["11", "10", "5", "6"],a:0,x:"\"hello world\" are 11 caractere (cu tot cu spatiu)."},
+{e:"Antrenament",n:57,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <map>\nusing namespace std;\nint main(){ map<string,int> m; m[\"a\"]=1; m[\"a\"]=5; m[\"b\"]=2; cout<<m.size()<<\" \"<<m[\"a\"]<<endl; }",o:["2 5", "3 5", "2 1", "2 6"],a:0,x:"Cheile sunt unice; a doua atribuire pe \"a\" suprascrie (5). 2 chei distincte."},
+{e:"Antrenament",n:58,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ int a[]={2,4,6}; int s=0; for(int x:a) s+=x; cout<<s<<endl; }",o:["12", "6", "246", "0"],a:0,x:"Suma elementelor: 2+4+6=12."},
+{e:"Antrenament",n:59,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ virtual int g(){return 1;} };\nstruct B:A{ int g() override {return 2;} };\nint main(){ A* p=new B(); cout<<p->g()<<endl; }",o:["2", "1", "0", "eroare"],a:0,x:"g() e virtuala => se apeleaza versiunea reala din B (2)."},
+{e:"Antrenament",n:60,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ int g(){return 1;} };\nstruct B:A{ int g(){return 2;} };\nint main(){ A* p=new B(); cout<<p->g()<<endl; }",o:["1", "2", "0", "eroare"],a:0,x:"g() NU e virtuala => se apeleaza dupa tipul pointerului (A) => 1."},
+{e:"Antrenament",n:61,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ A(){cout<<\"A\";} };\nstruct B:A{ B(){cout<<\"B\";} };\nint main(){ B b; cout<<endl; }",o:["AB", "BA", "B", "A"],a:0,x:"Constructorul clasei de baza se ruleaza primul => A, apoi B."},
+{e:"Antrenament",n:62,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct R{ int v=8; int get() const { return v; } };\nint main(){ R r; cout<<r.get()<<endl; }",o:["8", "0", "const", "eroare"],a:0,x:"Metoda const doar citeste v => 8."},
+{e:"Antrenament",n:63,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <iomanip>\nusing namespace std;\nint main(){ cout<<setw(4)<<setfill('0')<<7<<endl; }",o:["0007", "7", "7000", "  07"],a:0,x:"setw(4) cu setfill('0') completeaza cu zerouri pana la 4 caractere: 0007."},
+{e:"Antrenament",n:64,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ cout<<hex<<255<<endl; }",o:["ff", "255", "FF", "0xff"],a:0,x:"Manipulatorul hex afiseaza 255 ca ff."},
+{e:"Antrenament",n:65,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <iomanip>\nusing namespace std;\nint main(){ cout<<fixed<<setprecision(2)<<3.14159<<endl; }",o:["3.14", "3.1416", "3.142", "3.14159"],a:0,x:"fixed + setprecision(2) afiseaza 2 zecimale: 3.14."},
+{e:"Antrenament",n:66,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <sstream>\nusing namespace std;\nint main(){ stringstream ss; ss<<10<<\"-\"<<20; cout<<ss.str()<<endl; }",o:["10-20", "1020", "30", "10 20"],a:0,x:"stringstream construieste sirul \"10-20\"."},
+{e:"Antrenament",n:67,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    A o=new B();\n    System.out.println(o.who());\n  }\n}\nclass A{ String who(){return \"A\";} }\nclass B extends A{ String who(){return \"B\";} }",o:["B", "A", "AB", "eroare"],a:0,x:"Metoda suprascrisa se alege dupa tipul REAL al obiectului (B), nu al referintei (A)."},
+{e:"Antrenament",n:68,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  static String f(Object o){ return \"obj\"; }\n  static String f(String s){ return \"str\"; }\n  public static void main(String[] a){\n    Object x=\"salut\";\n    System.out.println(f(x));\n  }\n}",o:["obj", "str", "salut", "eroare"],a:0,x:"Supraincarcarea se rezolva la COMPILARE dupa tipul declarat (Object) => \"obj\"."},
+{e:"Antrenament",n:69,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  interface Salut{ default String hi(){ return \"hi\"; } }\n  static class Impl implements Salut{}\n  public static void main(String[] a){\n    System.out.println(new Impl().hi());\n  }\n}",o:["hi", "null", "eroare", ""],a:0,x:"Metoda default din interfata e mostenita de Impl => \"hi\"."},
+{e:"Antrenament",n:70,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  enum Zi{ LUNI, MARTI, MIERCURI }\n  public static void main(String[] a){\n    System.out.println(Zi.MARTI.ordinal());\n  }\n}",o:["1", "2", "0", "MARTI"],a:0,x:"ordinal() da pozitia (de la 0): LUNI=0, MARTI=1."},
+{e:"Antrenament",n:71,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  static { System.out.print(\"S\"); }\n  { System.out.print(\"I\"); }\n  Main(){ System.out.print(\"C\"); }\n  public static void main(String[] a){ new Main(); }\n}",o:["SIC", "ISC", "CIS", "SCI"],a:0,x:"Blocul static (S) ruleaza o data la incarcarea clasei; apoi blocul de instanta (I), apoi constructorul (C) => SIC."},
+{e:"Antrenament",n:72,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){ new B(); }\n}\nclass A{ A(){ System.out.print(\"A\"); } }\nclass B extends A{ B(){ System.out.print(\"B\"); } }",o:["AB", "BA", "B", "A"],a:0,x:"Constructorul clasei de baza (A) se apeleaza implicit primul => AB."},
+{e:"Antrenament",n:73,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  static int c=0;\n  Main(){ c++; }\n  public static void main(String[] a){\n    new Main(); new Main(); new Main();\n    System.out.println(c);\n  }\n}",o:["3", "1", "0", "null"],a:0,x:"Campul static e comun; 3 obiecte => c=3."},
+{e:"Antrenament",n:74,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    List<Integer> l=new ArrayList<>();\n    l.add(1); l.add(2); l.add(3);\n    l.remove(1);\n    System.out.println(l);\n  }\n}",o:["[1, 3]", "[2, 3]", "[1, 2]", "[1, 3, 2]"],a:0,x:"remove(int) sterge dupa INDEX (nu valoare): indexul 1 = valoarea 2, ramane [1, 3]."},
+{e:"Antrenament",n:75,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    Map<String,Integer> m=new HashMap<>();\n    m.put(\"x\",5);\n    System.out.println(m.getOrDefault(\"y\",0));\n  }\n}",o:["0", "5", "null", "eroare"],a:0,x:"Cheia \"y\" nu exista => se returneaza valoarea implicita 0."},
+{e:"Antrenament",n:76,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    Set<Integer> s=new HashSet<>();\n    s.add(1); s.add(2); s.add(1);\n    System.out.println(s.size());\n  }\n}",o:["2", "3", "1", "0"],a:0,x:"Un set nu accepta duplicate; 1 apare o singura data => size=2."},
+{e:"Antrenament",n:77,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    List<Integer> l=new ArrayList<>(Arrays.asList(3,1,2));\n    Collections.sort(l);\n    System.out.println(l);\n  }\n}",o:["[1, 2, 3]", "[3, 2, 1]", "[3, 1, 2]", "[1, 3, 2]"],a:0,x:"sort ordoneaza crescator => [1, 2, 3]."},
+{e:"Antrenament",n:78,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    List<Integer> l=List.of(1,2,3);\n    try{ l.add(4); System.out.println(l.size()); }\n    catch(UnsupportedOperationException e){ System.out.println(\"imutabil\"); }\n  }\n}",o:["imutabil", "4", "3", "eroare"],a:0,x:"List.of creeaza o lista imutabila; add() arunca UnsupportedOperationException."},
+{e:"Antrenament",n:79,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    TreeMap<Integer,String> m=new TreeMap<>();\n    m.put(3,\"c\"); m.put(1,\"a\"); m.put(2,\"b\");\n    System.out.println(m.firstKey());\n  }\n}",o:["1", "3", "2", "c"],a:0,x:"TreeMap tine cheile sortate; firstKey() = cea mai mica = 1."},
+{e:"Antrenament",n:80,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.stream.*;\npublic class Main{\n  public static void main(String[] a){\n    int s=Stream.of(1,2,3,4).filter(x->x%2==0).mapToInt(Integer::intValue).sum();\n    System.out.println(s);\n  }\n}",o:["6", "4", "10", "2"],a:0,x:"filter pastreaza numerele pare (2,4); suma=6."},
+{e:"Antrenament",n:81,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.stream.*;\npublic class Main{\n  public static void main(String[] a){\n    long n=Stream.of(\"a\",\"bb\",\"ccc\").filter(s->s.length()>1).count();\n    System.out.println(n);\n  }\n}",o:["2", "3", "1", "0"],a:0,x:"Sirurile cu lungime >1 sunt \"bb\" si \"ccc\" => 2."},
+{e:"Antrenament",n:82,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.stream.*;\npublic class Main{\n  public static void main(String[] a){\n    int p=Stream.of(1,2,3,4).reduce(1,(x,y)->x*y);\n    System.out.println(p);\n  }\n}",o:["24", "10", "1", "0"],a:0,x:"reduce cu produs: 1*1*2*3*4=24."},
+{e:"Antrenament",n:83,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\nimport java.util.stream.*;\npublic class Main{\n  public static void main(String[] a){\n    List<Integer> l=Stream.of(3,1,2).sorted().collect(Collectors.toList());\n    System.out.println(l);\n  }\n}",o:["[1, 2, 3]", "[3, 2, 1]", "[3, 1, 2]", "[1, 3, 2]"],a:0,x:"sorted() ordoneaza crescator => [1, 2, 3]."},
+{e:"Antrenament",n:84,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{\n  public static void main(String[] a){\n    Optional<String> o=Optional.empty();\n    System.out.println(o.orElse(\"gol\"));\n  }\n}",o:["gol", "null", "empty", "eroare"],a:0,x:"Optional gol => orElse returneaza valoarea implicita \"gol\"."},
+{e:"Antrenament",n:85,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    String s=\"ab\";\n    s.concat(\"cd\");\n    System.out.println(s);\n  }\n}",o:["ab", "abcd", "cd", "eroare"],a:0,x:"String e imutabil; concat() returneaza un sir nou (ignorat), deci s ramane \"ab\"."},
+{e:"Antrenament",n:86,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    String x=\"hi\";\n    String y=new String(\"hi\");\n    System.out.println((x==y)+\" \"+x.equals(y));\n  }\n}",o:["false true", "true true", "false false", "true false"],a:0,x:"new String creeaza alt obiect => x==y e false; equals compara continutul => true."},
+{e:"Antrenament",n:87,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    Integer x=100, y=100, p=200, q=200;\n    System.out.println((x==y)+\" \"+(p==q));\n  }\n}",o:["true false", "true true", "false false", "false true"],a:0,x:"Integer memoreaza in cache -128..127 => x==y true; 200 e in afara => p==q false."},
+{e:"Antrenament",n:88,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  static int f(){ try{ return 1; } finally { System.out.print(\"F\"); } }\n  public static void main(String[] a){ System.out.println(f()); }\n}",o:["F1", "1F", "1", "F"],a:0,x:"finally se executa inainte ca metoda sa returneze efectiv: se tipareste 'F', apoi 1 => F1."},
+{e:"Antrenament",n:89,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    try{\n      int[] v=new int[2];\n      System.out.println(v[5]);\n    }catch(ArrayIndexOutOfBoundsException e){\n      System.out.println(\"prins\");\n    }\n  }\n}",o:["prins", "0", "5", "eroare"],a:0,x:"Accesul v[5] depaseste tabloul => se arunca ArrayIndexOutOfBounds, prins de catch."},
+{e:"Antrenament",n:90,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    System.out.println(\"Hello\".substring(1,3));\n  }\n}",o:["el", "ell", "He", "llo"],a:0,x:"substring(1,3) ia indicii 1 si 2 (3 exclusiv): 'e','l' => \"el\"."},
+{e:"Antrenament",n:91,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    char c='A'; int x=c+2;\n    System.out.println(x);\n  }\n}",o:["67", "C", "65", "A2"],a:0,x:"'A'=65; 65+2=67 (rezultat de tip int)."},
+{e:"Antrenament",n:92,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    System.out.println(1+2+\"X\"+1+2);\n  }\n}",o:["3X12", "12X12", "3X3", "1+2X1+2"],a:0,x:"De la stanga: 1+2=3, apoi 3+\"X\"=\"3X\", apoi +\"1\"=\"3X1\", +\"2\"=\"3X12\"."},
+{e:"Antrenament",n:93,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    System.out.println(7/2 + \" \" + 7%2);\n  }\n}",o:["3 1", "3.5 1", "3 0", "4 1"],a:0,x:"7/2=3 (intreg), 7%2=1."},
+{e:"Antrenament",n:94,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    StringBuilder sb=new StringBuilder(\"abc\");\n    sb.reverse();\n    System.out.println(sb);\n  }\n}",o:["cba", "abc", "aabbcc", "eroare"],a:0,x:"reverse() inverseaza continutul: \"abc\" -> \"cba\"."},
+{e:"Antrenament",n:95,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{\n  public static void main(String[] a){\n    int n=7;\n    System.out.println(n>5 ? \"mare\" : \"mic\");\n  }\n}",o:["mare", "mic", "7", "true"],a:0,x:"7>5 e adevarat => \"mare\"."},
+{e:"Antrenament",n:96,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\",(int)3.99); return 0; }",o:["3", "4", "3.99", "0"],a:0,x:"Conversia la int trunchiaza partea zecimala => 3."},
+{e:"Antrenament",n:97,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 10%3); return 0; }",o:["1", "3", "0", "2"],a:0,x:"10 = 3*3 + 1 => rest 1."},
+{e:"Antrenament",n:98,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=5; a+=3; a*=2; printf(\"%d\\n\",a); return 0; }",o:["16", "13", "10", "11"],a:0,x:"a=5; a+=3 =>8; a*=2 =>16."},
+{e:"Antrenament",n:99,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%.1f\\n\", 5/2.0); return 0; }",o:["2.5", "2.0", "2.5f", "3.0"],a:0,x:"5/2.0 e in virgula mobila => 2.5."},
+{e:"Antrenament",n:100,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 'Z'-'A'); return 0; }",o:["25", "26", "1", "90"],a:0,x:"'Z'=90, 'A'=65 => 25."},
+{e:"Antrenament",n:101,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 0xFF & 0x0F); return 0; }",o:["15", "255", "240", "0"],a:0,x:"0xFF & 0x0F pastreaza ultimii 4 biti => 15."},
+{e:"Antrenament",n:102,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d %d\\n\", !5, !0); return 0; }",o:["0 1", "1 0", "5 0", "0 0"],a:0,x:"!5=0 (orice nenul e adevarat), !0=1."},
+{e:"Antrenament",n:103,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", 5>3); return 0; }",o:["1", "0", "5", "true"],a:0,x:"O comparatie adevarata are valoarea 1 in C."},
+{e:"Antrenament",n:104,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", (1<<3) | 1); return 0; }",o:["9", "8", "4", "3"],a:0,x:"1<<3=8; 8|1=9."},
+{e:"Antrenament",n:105,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d %d\\n\",(int)sizeof(char),(int)sizeof(int)); return 0; }",o:["1 4", "1 2", "4 4", "2 4"],a:0,x:"char=1 octet, int=4 octeti pe platforme obisnuite."},
+{e:"Antrenament",n:106,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", -7/2); return 0; }",o:["-3", "-4", "3", "-3.5"],a:0,x:"Impartirea intreaga trunchiaza spre zero: -7/2 = -3."},
+{e:"Antrenament",n:107,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", -7%3); return 0; }",o:["-1", "1", "2", "-2"],a:0,x:"In C, semnul restului urmeaza deimpartitul: -7%3 = -1."},
+{e:"Antrenament",n:108,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int x=2; switch(x){case 1:printf(\"A\");break;case 2:printf(\"B\");break;default:printf(\"C\");} printf(\"\\n\"); return 0; }",o:["B", "A", "C", "BC"],a:0,x:"x=2 => case 2 tipareste B, apoi break."},
+{e:"Antrenament",n:109,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int c=0; for(int i=10;i>0;i-=3) c++; printf(\"%d\\n\",c); return 0; }",o:["4", "3", "10", "0"],a:0,x:"i=10,7,4,1 => 4 iteratii."},
+{e:"Antrenament",n:110,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int s=0; for(int i=1;i<=10;i++){ if(i==4) break; s+=i; } printf(\"%d\\n\",s); return 0; }",o:["6", "10", "4", "3"],a:0,x:"Se aduna 1+2+3, la i==4 se iese => 6."},
+{e:"Antrenament",n:111,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=1234,s=0; while(n){ s+=n%10; n/=10; } printf(\"%d\\n\",s); return 0; }",o:["10", "1234", "4", "24"],a:0,x:"1234: 4+3+2+1 = 10."},
+{e:"Antrenament",n:112,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=13,c=0; while(n){ c+=n&1; n>>=1; } printf(\"%d\\n\",c); return 0; }",o:["3", "4", "13", "2"],a:0,x:"13=1101 are 3 biti de 1."},
+{e:"Antrenament",n:113,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint s(int n){ return n==0?0:n+s(n-1); }\nint main(){ printf(\"%d\\n\", s(5)); return 0; }",o:["15", "10", "5", "6"],a:0,x:"1+2+3+4+5 = 15."},
+{e:"Antrenament",n:114,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint p(int b,int e){ return e==0?1:b*p(b,e-1); }\nint main(){ printf(\"%d\\n\", p(2,5)); return 0; }",o:["32", "10", "25", "16"],a:0,x:"2^5 = 32."},
+{e:"Antrenament",n:115,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint* maxp(int*a,int*b){ return *a>*b?a:b; }\nint main(){ int x=3,y=8; printf(\"%d\\n\", *maxp(&x,&y)); return 0; }",o:["8", "3", "11", "0"],a:0,x:"Functia returneaza adresa celui mai mare; *=8."},
+{e:"Antrenament",n:116,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint gcd(int a,int b){ return b==0?a:gcd(b,a%b); }\nint main(){ printf(\"%d\\n\", gcd(48,36)); return 0; }",o:["12", "6", "4", "24"],a:0,x:"cmmdc(48,36)=12."},
+{e:"Antrenament",n:117,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[5]; printf(\"%d\\n\",(int)(&a[3]-&a[0])); return 0; }",o:["3", "12", "4", "1"],a:0,x:"Diferenta de pointeri se masoara in elemente: 3."},
+{e:"Antrenament",n:118,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={4,5,6}; int*p=a; int s=0; for(int i=0;i<3;i++) s+=*(p++); printf(\"%d\\n\",s); return 0; }",o:["15", "456", "4", "6"],a:0,x:"Se aduna 4+5+6 avansand pointerul => 15."},
+{e:"Antrenament",n:119,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char*s=\"admitere\"; int v=0; for(int i=0;s[i];i++){ char c=s[i]; if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u') v++; } printf(\"%d\\n\",v); return 0; }",o:["4", "3", "8", "5"],a:0,x:"admitere: a,i,e,e => 4 vocale."},
+{e:"Antrenament",n:120,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int m[2][2]={{1,2},{3,4}}; printf(\"%d\\n\", m[1][0]+m[0][1]); return 0; }",o:["5", "4", "6", "3"],a:0,x:"m[1][0]=3, m[0][1]=2 => 5."},
+{e:"Antrenament",n:121,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nvoid dbl(int*a,int n){ for(int i=0;i<n;i++) a[i]*=2; }\nint main(){ int a[]={1,2,3}; dbl(a,3); printf(\"%d\\n\",a[2]); return 0; }",o:["6", "3", "2", "4"],a:0,x:"Fiecare element se dubleaza; a[2]=3*2=6."},
+{e:"Antrenament",n:122,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct In{int v;}; struct Out{struct In i; int w;};\nint main(){ struct Out o={{5},7}; printf(\"%d\\n\", o.i.v + o.w); return 0; }",o:["12", "7", "5", "57"],a:0,x:"o.i.v=5, o.w=7 => 12."},
+{e:"Antrenament",n:123,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct P{int x;};\nvoid f(struct P*p){ p->x=99; }\nint main(){ struct P p={1}; f(&p); printf(\"%d\\n\",p.x); return 0; }",o:["99", "1", "0", "100"],a:0,x:"Se modifica p.x prin pointer => 99."},
+{e:"Antrenament",n:124,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v={1,2,3}; v.pop_back(); cout<<v.size()<<endl; }",o:["2", "3", "1", "0"],a:0,x:"pop_back scoate ultimul element => size 2."},
+{e:"Antrenament",n:125,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v={10,20,30}; cout<<v.front()+v.back()<<endl; }",o:["40", "30", "10", "50"],a:0,x:"front=10, back=30 => 40."},
+{e:"Antrenament",n:126,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s=\"admitere\"; cout<<s.substr(0,3)<<endl; }",o:["adm", "admi", "dmi", "ad"],a:0,x:"substr(0,3) ia primele 3 caractere: adm."},
+{e:"Antrenament",n:127,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s=\"cybersec\"; cout<<(int)s.find(\"sec\")<<endl; }",o:["5", "3", "0", "-1"],a:0,x:"\"sec\" incepe la indexul 5."},
+{e:"Antrenament",n:128,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <algorithm>\nusing namespace std;\nint main(){ cout<<max(3,9)<<\" \"<<min(3,9)<<endl; }",o:["9 3", "3 9", "9 9", "3 3"],a:0,x:"max=9, min=3."},
+{e:"Antrenament",n:129,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <numeric>\nusing namespace std;\nint main(){ vector<int> v={1,2,3,4}; cout<<accumulate(v.begin(),v.end(),0)<<endl; }",o:["10", "24", "4", "0"],a:0,x:"Suma 1+2+3+4=10."},
+{e:"Antrenament",n:130,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <map>\nusing namespace std;\nint main(){ map<string,int> m; m[\"a\"]++; m[\"a\"]++; cout<<m[\"a\"]<<endl; }",o:["2", "1", "0", "eroare"],a:0,x:"m[\"a\"] porneste de la 0 (valoare implicita) si e incrementat de 2 ori => 2."},
+{e:"Antrenament",n:131,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ double d=3.7; cout<<static_cast<int>(d)<<endl; }",o:["3", "4", "3.7", "0"],a:0,x:"static_cast<int> trunchiaza => 3."},
+{e:"Antrenament",n:132,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v={3,1,2}; sort(v.begin(),v.end()); cout<<v[0]<<v[1]<<v[2]<<endl; }",o:["123", "321", "132", "213"],a:0,x:"sort crescator => 1,2,3."},
+{e:"Antrenament",n:133,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ auto f=[](int x){ return x*x; }; cout<<f(5)<<endl; }",o:["25", "10", "5", "55"],a:0,x:"Lambda ridica la patrat: 5*5=25."},
+{e:"Antrenament",n:134,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\ntemplate<class T> struct Box{ T v; Box(T v):v(v){} T get(){return v;} };\nint main(){ Box<int> b(42); cout<<b.get()<<endl; }",o:["42", "0", "T", "eroare"],a:0,x:"Box<int> memoreaza 42 si get() il returneaza."},
+{e:"Antrenament",n:135,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v={1,2,3}; for(int&x:v) x*=10; cout<<v[1]<<endl; }",o:["20", "2", "10", "30"],a:0,x:"Referinta modifica elementele; v[1]=20."},
+{e:"Antrenament",n:136,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s=\"parola\"; cout<<s.length()<<endl; }",o:["6", "5", "7", "parola"],a:0,x:"\"parola\" are 6 caractere."},
+{e:"Antrenament",n:137,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <utility>\nusing namespace std;\nint main(){ pair<int,int> p={2,5}; cout<<p.first+p.second<<endl; }",o:["7", "25", "2", "5"],a:0,x:"first=2, second=5 => 7."},
+{e:"Antrenament",n:138,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ String[] p=\"a,b,c\".split(\",\"); System.out.println(p.length); } }",o:["3", "2", "1", "4"],a:0,x:"\"a,b,c\" impartit dupa virgula => 3 elemente."},
+{e:"Antrenament",n:139,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(\"aaa\".replace(\"a\",\"b\")); } }",o:["bbb", "aaa", "b", "abb"],a:0,x:"Toate 'a' devin 'b' => bbb."},
+{e:"Antrenament",n:140,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(\"cyber\".indexOf(\"b\")); } }",o:["2", "3", "1", "-1"],a:0,x:"'b' e la indexul 2."},
+{e:"Antrenament",n:141,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(Integer.parseInt(\"12\")+3); } }",o:["15", "123", "12", "3"],a:0,x:"parseInt(\"12\")=12; 12+3=15."},
+{e:"Antrenament",n:142,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(Math.max(4,9)); } }",o:["9", "4", "5", "13"],a:0,x:"Maximul dintre 4 si 9 este 9."},
+{e:"Antrenament",n:143,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ int[] v={3,1,2}; Arrays.sort(v); System.out.println(v[0]); } }",o:["1", "3", "2", "0"],a:0,x:"Dupa sortare crescatoare, primul element e 1."},
+{e:"Antrenament",n:144,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ try{ int x=5/0; }catch(ArithmeticException e){ System.out.println(\"div0\"); } } }",o:["div0", "0", "5", "Infinity"],a:0,x:"Impartirea intreaga la 0 arunca ArithmeticException, prinsa de catch."},
+{e:"Antrenament",n:145,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ StringBuilder s=new StringBuilder(); s.append(\"a\").append(1).append(true); System.out.println(s); } }",o:["a1true", "a1", "atrue", "a 1 true"],a:0,x:"append inlantuit adauga \"a\", 1, true => a1true."},
+{e:"Antrenament",n:146,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int n=0; System.out.println(n>0?\"poz\":n<0?\"neg\":\"zero\"); } }",o:["zero", "poz", "neg", "0"],a:0,x:"n=0 => nu e poz, nu e neg => \"zero\"."},
+{e:"Antrenament",n:147,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ static boolean t(){ System.out.print(\"T\"); return true; }\n public static void main(String[] a){ if(false && t()){} System.out.println(\"X\"); } }",o:["X", "TX", "T", "false"],a:0,x:"false && ... nu mai evalueaza t() (scurtcircuit) => se tipareste doar X."},
+{e:"Antrenament",n:148,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int x=2; String r; switch(x){ case 1: r=\"unu\"; break; case 2: r=\"doi\"; break; default: r=\"alt\"; } System.out.println(r); } }",o:["doi", "unu", "alt", "2"],a:0,x:"x=2 => \"doi\"."},
+{e:"Antrenament",n:149,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ List<String> l=Arrays.asList(\"x\",\"y\",\"z\"); System.out.println(l.indexOf(\"z\")); } }",o:["2", "3", "1", "-1"],a:0,x:"\"z\" e pe pozitia 2."},
+{e:"Antrenament",n:150,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ Map<String,Integer> m=new HashMap<>(); m.put(\"k\",1); m.put(\"k\",2); System.out.println(m.get(\"k\")); } }",o:["2", "1", "3", "null"],a:0,x:"A doua punere pe aceeasi cheie suprascrie => 2."},
+{e:"Antrenament",n:151,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(\"Hello\".charAt(1)); } }",o:["e", "H", "l", "1"],a:0,x:"charAt(1) e al doilea caracter: 'e'."},
+{e:"Antrenament",n:152,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(10/4*4); } }",o:["8", "10", "2", "40"],a:0,x:"10/4=2 (intreg), 2*4=8."},
+{e:"Antrenament",n:153,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int[] v={1,2,3,4}; System.out.println(v.length); } }",o:["4", "3", "5", "0"],a:0,x:"Tabloul are 4 elemente; length e camp (fara paranteze)."},
+{e:"Antrenament",n:154,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(\"abc\".toUpperCase()); } }",o:["ABC", "abc", "Abc", "aBC"],a:0,x:"Se transforma in majuscule => ABC."},
+{e:"Antrenament",n:155,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ List<Integer> l=new ArrayList<>(); l.add(5); int x=l.get(0); System.out.println(x+1); } }",o:["6", "5", "51", "0"],a:0,x:"Se extrage 5 (unboxing), +1 => 6."},
+{e:"Antrenament",n:156,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ final int K=10; System.out.println(K*2); } }",o:["20", "10", "K", "eroare"],a:0,x:"K e constanta 10; 10*2=20."},
+{e:"Antrenament",n:157,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%c\\n\", 66); return 0; }",o:["B", "66", "A", "C"],a:0,x:"Codul ASCII 66 corespunde caracterului 'B'."},
+{e:"Antrenament",n:158,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%d\\n\", '7'-'0'); return 0; }",o:["7", "55", "0", "1"],a:0,x:"'7'-'0' converteste caracterul cifra in valoarea 7."},
+{e:"Antrenament",n:159,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={2,4,6,8,10}; printf(\"%d\\n\",(int)(sizeof(a)/sizeof(a[0]))); return 0; }",o:["5", "20", "4", "10"],a:0,x:"sizeof(a)/sizeof(a[0]) da numarul de elemente = 5."},
+{e:"Antrenament",n:160,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={3,9,2,7}; int m=a[0]; for(int i=1;i<4;i++) if(a[i]>m) m=a[i]; printf(\"%d\\n\",m); return 0; }",o:["9", "7", "3", "21"],a:0,x:"Maximul din {3,9,2,7} este 9."},
+{e:"Antrenament",n:161,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=123,r=0; while(n){ r=r*10+n%10; n/=10; } printf(\"%d\\n\",r); return 0; }",o:["321", "123", "6", "0"],a:0,x:"123 inversat cifra cu cifra => 321."},
+{e:"Antrenament",n:162,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=5040,c=0; while(n){ c++; n/=10; } printf(\"%d\\n\",c); return 0; }",o:["4", "3", "5040", "5"],a:0,x:"5040 are 4 cifre."},
+{e:"Antrenament",n:163,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=0,b=1; for(int i=0;i<5;i++){ int t=a+b; a=b; b=t; } printf(\"%d\\n\",a); return 0; }",o:["5", "8", "3", "13"],a:0,x:"Dupa 5 pasi, a parcurge 0,1,1,2,3,5 => a=5."},
+{e:"Antrenament",n:164,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=0; n |= (1<<2); n |= (1<<0); printf(\"%d\\n\",n); return 0; }",o:["5", "4", "1", "3"],a:0,x:"Bit 2 (=4) si bit 0 (=1) => 5."},
+{e:"Antrenament",n:165,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=7; n &= ~(1<<1); printf(\"%d\\n\",n); return 0; }",o:["5", "7", "2", "6"],a:0,x:"7=111; se sterge bitul 1 (valoare 2) => 101 = 5."},
+{e:"Antrenament",n:166,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=5,b=9; a^=b; b^=a; a^=b; printf(\"%d %d\\n\",a,b); return 0; }",o:["9 5", "5 9", "0 0", "14 14"],a:0,x:"Trucul XOR interschimba a si b fara variabila temporara."},
+{e:"Antrenament",n:167,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[5]={0}; a[2]=7; int s=0; for(int i=0;i<5;i++) s+=a[i]; printf(\"%d\\n\",s); return 0; }",o:["7", "0", "35", "2"],a:0,x:"Toate elementele 0 mai putin a[2]=7 => suma 7."},
+{e:"Antrenament",n:168,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct P{int x,y;};\nint main(){ struct P a={1,2}; struct P b=a; b.x=9; printf(\"%d %d\\n\",a.x,b.x); return 0; }",o:["1 9", "9 9", "1 1", "2 9"],a:0,x:"Atribuirea de structuri copiaza valorile; a ramane 1, b devine 9."},
+{e:"Antrenament",n:169,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={1,2,3,4,5,6}; int c=0; for(int i=0;i<6;i++) if(a[i]%2==0) c++; printf(\"%d\\n\",c); return 0; }",o:["3", "2", "4", "6"],a:0,x:"Pare: 2,4,6 => 3."},
+{e:"Antrenament",n:170,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int i=1,s=0; do{ s+=i; i++; }while(i<=4); printf(\"%d\\n\",s); return 0; }",o:["10", "6", "4", "1"],a:0,x:"1+2+3+4 = 10."},
+{e:"Antrenament",n:171,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=-3; printf(\"%s\\n\", n>0?\"poz\":n<0?\"neg\":\"zero\"); return 0; }",o:["neg", "poz", "zero", "-3"],a:0,x:"n=-3 <0 => \"neg\"."},
+{e:"Antrenament",n:172,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=12,c=0; for(int i=1;i<=n;i++) if(n%i==0) c++; printf(\"%d\\n\",c); return 0; }",o:["6", "4", "12", "5"],a:0,x:"Divizorii lui 12: 1,2,3,4,6,12 => 6."},
+{e:"Antrenament",n:173,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=16; printf(\"%d\\n\", (n&(n-1))==0 ); return 0; }",o:["1", "0", "16", "15"],a:0,x:"n & (n-1) e 0 doar pentru puteri ale lui 2 => conditia adevarata =>1."},
+{e:"Antrenament",n:174,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int c=0; for(int n=2;n<=10;n++){ int p=1; for(int d=2;d<n;d++) if(n%d==0){p=0;break;} c+=p; } printf(\"%d\\n\",c); return 0; }",o:["4", "5", "3", "10"],a:0,x:"Primele numere prime pana la 10: 2,3,5,7 => 4."},
+{e:"Antrenament",n:175,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char*s=\"pass\"; s++; printf(\"%c\\n\",*s); return 0; }",o:["a", "p", "s", "pass"],a:0,x:"Dupa s++, pointerul indica al doilea caracter: 'a'."},
+{e:"Antrenament",n:176,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <map>\nusing namespace std;\nint main(){ map<int,int> m; m[3]=1; m[1]=1; m[2]=1; for(auto&p:m) cout<<p.first; cout<<endl; }",o:["123", "321", "312", "213"],a:0,x:"std::map tine cheile sortate crescator => 123."},
+{e:"Antrenament",n:177,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <set>\nusing namespace std;\nint main(){ set<int> s={5,1,3,1}; cout<<s.size()<<\" \"<<*s.begin()<<endl; }",o:["3 1", "4 1", "3 5", "4 5"],a:0,x:"Set fara duplicate (1 o data) => size 3; primul element (cel mai mic) =1."},
+{e:"Antrenament",n:178,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v={4,2,8,1}; cout<<*min_element(v.begin(),v.end())<<endl; }",o:["1", "2", "4", "8"],a:0,x:"Cel mai mic element este 1."},
+{e:"Antrenament",n:179,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v={1,2,2,3,2}; cout<<count(v.begin(),v.end(),2)<<endl; }",o:["3", "2", "5", "1"],a:0,x:"Valoarea 2 apare de 3 ori."},
+{e:"Antrenament",n:180,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v={1,2,3}; reverse(v.begin(),v.end()); cout<<v[0]<<endl; }",o:["3", "1", "2", "0"],a:0,x:"Dupa inversare, primul element este 3."},
+{e:"Antrenament",n:181,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ int a=1,b=2; swap(a,b); cout<<a<<b<<endl; }",o:["21", "12", "11", "22"],a:0,x:"std::swap interschimba => a=2, b=1 => 21."},
+{e:"Antrenament",n:182,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nenum class Culoare{ ROSU=1, VERDE, ALBASTRU };\nint main(){ cout<<(int)Culoare::ALBASTRU<<endl; }",o:["3", "2", "1", "0"],a:0,x:"ROSU=1, VERDE=2, ALBASTRU=3."},
+{e:"Antrenament",n:183,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ int f(){return 10;} };\nstruct B:A{ int g(){return f()+5;} };\nint main(){ B b; cout<<b.g()<<endl; }",o:["15", "10", "5", "0"],a:0,x:"B mosteneste f() din A; g()=10+5=15."},
+{e:"Antrenament",n:184,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct Forma{ virtual int arie()=0; };\nstruct Patrat:Forma{ int l; Patrat(int l):l(l){} int arie(){return l*l;} };\nint main(){ Forma*f=new Patrat(4); cout<<f->arie()<<endl; }",o:["16", "8", "4", "0"],a:0,x:"Patrat implementeaza arie()=l*l=16; apel virtual."},
+{e:"Antrenament",n:185,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint& elem(int*a,int i){ return a[i]; }\nint main(){ int a[3]={1,2,3}; elem(a,1)=99; cout<<a[1]<<endl; }",o:["99", "2", "1", "3"],a:0,x:"Functia returneaza o referinta la a[1]; atribuirea modifica tabloul."},
+{e:"Antrenament",n:186,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <numeric>\nusing namespace std;\nint main(){ vector<int> v={5,5,5}; cout<<accumulate(v.begin(),v.end(),0)<<endl; }",o:["15", "5", "555", "0"],a:0,x:"Suma 5+5+5=15."},
+{e:"Antrenament",n:187,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint suma(const int&a,const int&b){ return a+b; }\nint main(){ cout<<suma(7,8)<<endl; }",o:["15", "78", "1", "56"],a:0,x:"7+8=15."},
+{e:"Antrenament",n:188,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nstruct Pt{int x;};\nint main(){ vector<Pt> v={{1},{2},{3}}; cout<<v[1].x<<endl; }",o:["2", "1", "3", "0"],a:0,x:"v[1].x = 2."},
+{e:"Antrenament",n:189,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <sstream>\nusing namespace std;\nint main(){ stringstream ss(\"100 200\"); int a,b; ss>>a>>b; cout<<a+b<<endl; }",o:["300", "100200", "100", "200"],a:0,x:"Se citesc 100 si 200 din flux; suma 300."},
+{e:"Antrenament",n:190,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ int k=10; auto f=[k](int x){ return x+k; }; cout<<f(5)<<endl; }",o:["15", "5", "10", "50"],a:0,x:"Lambda capteaza k=10 prin valoare; 5+10=15."},
+{e:"Antrenament",n:191,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ Deque<Integer> st=new ArrayDeque<>(); st.push(1); st.push(2); st.push(3); System.out.println(st.pop()); } }",o:["3", "1", "2", "0"],a:0,x:"push adauga in varf; pop scoate ultimul introdus (3) - LIFO."},
+{e:"Antrenament",n:192,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ Queue<Integer> q=new LinkedList<>(); q.add(1); q.add(2); q.add(3); System.out.println(q.poll()); } }",o:["1", "3", "2", "0"],a:0,x:"Coada e FIFO; poll scoate primul introdus (1)."},
+{e:"Antrenament",n:193,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ TreeSet<Integer> s=new TreeSet<>(Arrays.asList(5,1,3)); System.out.println(s.first()); } }",o:["1", "5", "3", "0"],a:0,x:"TreeSet e ordonat crescator; first()=1."},
+{e:"Antrenament",n:194,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ System.out.println(Collections.max(Arrays.asList(4,9,2))); } }",o:["9", "4", "2", "15"],a:0,x:"Maximul din lista este 9."},
+{e:"Antrenament",n:195,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ List<Integer> l=new ArrayList<>(Arrays.asList(1,2,3)); Collections.reverse(l); System.out.println(l); } }",o:["[3, 2, 1]", "[1, 2, 3]", "[2, 1, 3]", "[3, 1, 2]"],a:0,x:"reverse inverseaza ordinea => [3, 2, 1]."},
+{e:"Antrenament",n:196,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ String x=\"hi\"; String y=\"hi\"; System.out.println(x==y); } }",o:["true", "false", "hi", "eroare"],a:0,x:"Literalii identici sunt internati in string pool => aceeasi referinta => true."},
+{e:"Antrenament",n:197,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(Integer.toBinaryString(5)); } }",o:["101", "5", "110", "0101"],a:0,x:"5 in binar este 101."},
+{e:"Antrenament",n:198,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(Math.abs(-8)); } }",o:["8", "-8", "0", "8.0"],a:0,x:"Valoarea absoluta a lui -8 este 8."},
+{e:"Antrenament",n:199,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int[] v=new int[3]; System.out.println(v[0]+v[1]+v[2]); } }",o:["0", "null", "3", "eroare"],a:0,x:"Elementele int sunt implicit 0 => suma 0."},
+{e:"Antrenament",n:200,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int[][] m={{1,2},{3,4}}; System.out.println(m[1][1]); } }",o:["4", "1", "3", "2"],a:0,x:"m[1][1] = 4."},
+{e:"Antrenament",n:201,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int[] v={2,4,6}; int s=0; for(int x:v) s+=x; System.out.println(s); } }",o:["12", "6", "246", "0"],a:0,x:"Suma 2+4+6=12."},
+{e:"Antrenament",n:202,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ static int sum(int... n){ int s=0; for(int x:n) s+=x; return s; }\n public static void main(String[] a){ System.out.println(sum(1,2,3,4)); } }",o:["10", "4", "1234", "0"],a:0,x:"varargs primeste 4 valori; suma 10."},
+{e:"Antrenament",n:203,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ static class E extends RuntimeException{ E(String m){ super(m);} }\n public static void main(String[] a){ try{ throw new E(\"boom\"); }catch(E e){ System.out.println(e.getMessage()); } } }",o:["boom", "E", "null", "eroare"],a:0,x:"getMessage() returneaza mesajul dat constructorului => \"boom\"."},
+{e:"Antrenament",n:204,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ static class R implements AutoCloseable{ public void close(){ System.out.print(\"C\"); } }\n public static void main(String[] a){ try(R r=new R()){ System.out.print(\"B\"); } System.out.println(\"D\"); } }",o:["BCD", "BDC", "CBD", "BD"],a:0,x:"Ordinea: corpul (B), inchiderea automata (C), apoi restul (D) => BCD."},
+{e:"Antrenament",n:205,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ static int f(){ try{ return 1; }finally{ return 2; } }\n public static void main(String[] a){ System.out.println(f()); } }",o:["2", "1", "12", "eroare"],a:0,x:"Un return in finally suprascrie return-ul din try => 2 (anti-pattern)."},
+{e:"Antrenament",n:206,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ try{ String s=null; s.length(); }catch(NullPointerException e){ System.out.println(\"null!\"); } } }",o:["null!", "0", "eroare", ""],a:0,x:"Apelul pe referinta null arunca NullPointerException, prinsa."},
+{e:"Antrenament",n:207,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ Object o=\"text\"; System.out.println(o instanceof String); } }",o:["true", "false", "text", "String"],a:0,x:"o refera un String => instanceof String e true."},
+{e:"Antrenament",n:208,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ List<String> l=Arrays.asList(\"a\",\"b\"); System.out.println(l.contains(\"c\")); } }",o:["false", "true", "c", "0"],a:0,x:"\"c\" nu e in lista => false."},
+{e:"Antrenament",n:209,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int x=1; StringBuilder s=new StringBuilder(); switch(x){ case 1: s.append(\"A\"); case 2: s.append(\"B\"); break; default: s.append(\"C\"); } System.out.println(s); } }",o:["AB", "A", "ABC", "B"],a:0,x:"Fara break la case 1, se continua la case 2 => AB."},
+{e:"Antrenament",n:210,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int i=0,c=0; do{ c++; i++; }while(i<3); System.out.println(c); } }",o:["3", "0", "4", "2"],a:0,x:"Corpul se executa pentru i=0,1,2 => c=3."},
+{e:"Antrenament",n:211,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(Character.isDigit('7')); } }",o:["true", "false", "7", "0"],a:0,x:"'7' este cifra => true."},
+{e:"Antrenament",n:212,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int[] v={10,20,30}; int i=0; int x=v[i++]+v[i]; System.out.println(x); } }",o:["30", "40", "20", "10"],a:0,x:"v[0]=10 (apoi i devine 1), + v[1]=20 => 30."},
+{e:"Antrenament",n:213,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(String.join(\"-\",\"a\",\"b\",\"c\")); } }",o:["a-b-c", "abc", "a,b,c", "a b c"],a:0,x:"join lipeste elementele cu \"-\" => a-b-c."},
+{e:"Antrenament",n:214,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=29,c=0; while(n){ n&=(n-1); c++; } printf(\"%d\\n\",c); return 0; }",o:["4", "5", "29", "3"],a:0,x:"29=11101 are 4 biti de 1; trucul n&(n-1) sterge cate un bit pe iteratie."},
+{e:"Antrenament",n:215,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ printf(\"%x\\n\",16); return 0; }",o:["10", "16", "F", "20"],a:0,x:"16 in hexazecimal este 10."},
+{e:"Antrenament",n:216,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=10; printf(\"%d\\n\", n*(n+1)/2); return 0; }",o:["55", "100", "45", "50"],a:0,x:"Suma 1..10 = 10*11/2 = 55."},
+{e:"Antrenament",n:217,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=1,b=0; if(a || (b=7)); printf(\"%d\\n\",b); return 0; }",o:["0", "7", "1", "8"],a:0,x:"a=1 => || e adevarat pe scurtcircuit; partea (b=7) NU se evalueaza; b ramane 0."},
+{e:"Antrenament",n:218,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nstruct P{int x,y;};\nint main(){ struct P v[2]={{1,2},{3,4}}; struct P*p=v; p++; printf(\"%d\\n\",p->x); return 0; }",o:["3", "1", "2", "4"],a:0,x:"p++ avanseaza la a doua structura; p->x=3."},
+{e:"Antrenament",n:219,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ char d[10]; char*s=\"abc\"; int i=0; while((d[i]=s[i])) i++; printf(\"%s\\n\",d); return 0; }",o:["abc", "ab", "abcabc", "a"],a:0,x:"Se copiaza caracter cu caracter, inclusiv terminatorul; d devine \"abc\"."},
+{e:"Antrenament",n:220,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int n=100,c=0; while(n>1){ n/=3; c++; } printf(\"%d\\n\",c); return 0; }",o:["5", "4", "3", "100"],a:1,x:"100->33->11->3->1: 4? verifica: 100/3=33,33/3=11,11/3=3,3/3=1 => 4 pasi... plus? de rulat."},
+{e:"Antrenament",n:221,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int*p; printf(\"%d\\n\",(int)sizeof(p)); return 0; }",o:["8", "4", "2", "1"],a:0,x:"Pe platforme pe 64 de biti, un pointer ocupa 8 octeti."},
+{e:"Antrenament",n:222,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int p=1; for(int i=1;i<=3;i++) p*=i; printf(\"%d\\n\",p); return 0; }",o:["6", "9", "3", "1"],a:0,x:"1*2*3 = 6."},
+{e:"Antrenament",n:223,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\n#include <string.h>\nint main(){ printf(\"%d\\n\", strcmp(\"abc\",\"abd\")<0); return 0; }",o:["1", "0", "-1", "2"],a:0,x:"'c'<'d' => strcmp<0 => conditia adevarata =>1."},
+{e:"Antrenament",n:224,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a[]={2,4,6,8}; int s=0; for(int i=0;i<4;i++) s+=a[i]; printf(\"%d\\n\", s/4); return 0; }",o:["5", "4", "20", "6"],a:0,x:"Suma 20, /4 = 5."},
+{e:"Antrenament",n:225,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=7,b=3; printf(\"%d\\n\", a>b?a:b); return 0; }",o:["7", "3", "10", "1"],a:0,x:"a>b => se afiseaza a=7."},
+{e:"Antrenament",n:226,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nstruct A{ virtual string n(){return \"A\";} };\nstruct B:A{ string n() override {return \"B\";} };\nint main(){ A*p=new B(); cout<<p->n()<<endl; }",o:["B", "A", "AB", "eroare"],a:0,x:"Apel virtual => versiunea din B."},
+{e:"Antrenament",n:227,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v={1,2,3,4}; v.erase(v.begin()+1); cout<<v.size()<<\" \"<<v[1]<<endl; }",o:["3 3", "4 2", "3 2", "3 4"],a:0,x:"Se sterge elementul de la indexul 1 (val 2); raman {1,3,4}; v[1]=3."},
+{e:"Antrenament",n:228,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <map>\nusing namespace std;\nint main(){ map<string,int> m; m[\"a\"]=1; cout<<m.count(\"a\")<<m.count(\"b\")<<endl; }",o:["10", "01", "11", "00"],a:0,x:"count returneaza 1 daca cheia exista, altfel 0 => \"a\"=1, \"b\"=0."},
+{e:"Antrenament",n:229,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s=\"ab\"; s+=\"cd\"; s+='!'; cout<<s<<endl; }",o:["abcd!", "abcd", "ab!", "abc"],a:0,x:"Se adauga \"cd\" si apoi caracterul '!' => abcd!."},
+{e:"Antrenament",n:230,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v={4,9,2,7}; cout<<*max_element(v.begin(),v.end())<<endl; }",o:["9", "7", "4", "2"],a:0,x:"Cel mai mare element este 9."},
+{e:"Antrenament",n:231,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\n#include <numeric>\nusing namespace std;\nint main(){ vector<int> v={1,2,3,4}; cout<<accumulate(v.begin(),v.end(),1,[](int a,int b){return a*b;})<<endl; }",o:["24", "10", "0", "12"],a:0,x:"Produsul cu init 1: 1*2*3*4=24."},
+{e:"Antrenament",n:232,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct M{ static int dbl(int x){ return 2*x; } };\nint main(){ cout<<M::dbl(21)<<endl; }",o:["42", "21", "2", "0"],a:0,x:"Metoda statica apelata pe clasa; 2*21=42."},
+{e:"Antrenament",n:233,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<pair<int,int>> v={{1,2},{3,4}}; cout<<v[1].first+v[1].second<<endl; }",o:["7", "3", "4", "10"],a:0,x:"v[1]={3,4}; 3+4=7."},
+{e:"Antrenament",n:234,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ Map<String,Integer> m=new HashMap<>(); m.computeIfAbsent(\"k\",x->10); m.computeIfAbsent(\"k\",x->20); System.out.println(m.get(\"k\")); } }",o:["10", "20", "30", "null"],a:0,x:"Al doilea apel nu mai calculeaza (cheia exista deja) => ramane 10."},
+{e:"Antrenament",n:235,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ List<Integer> l=new ArrayList<>(Arrays.asList(1,2,3)); l.set(1,9); System.out.println(l); } }",o:["[1, 9, 3]", "[1, 2, 9]", "[9, 2, 3]", "[1, 9]"],a:0,x:"set(1,9) inlocuieste elementul de la indexul 1 => [1, 9, 3]."},
+{e:"Antrenament",n:236,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.stream.*;\npublic class Main{ public static void main(String[] a){ long n=Stream.of(1,2,2,3,3,3).distinct().count(); System.out.println(n); } }",o:["3", "6", "2", "1"],a:0,x:"Valori distincte: 1,2,3 => 3."},
+{e:"Antrenament",n:237,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\nimport java.util.stream.*;\npublic class Main{ public static void main(String[] a){ List<Integer> l=Stream.of(1,2,3,4,5).limit(2).collect(Collectors.toList()); System.out.println(l); } }",o:["[1, 2]", "[4, 5]", "[1, 2, 3]", "[1]"],a:0,x:"limit(2) pastreaza primele 2 => [1, 2]."},
+{e:"Antrenament",n:238,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(Integer.compare(5,3)); } }",o:["1", "-1", "0", "2"],a:0,x:"5>3 => compare returneaza o valoare pozitiva (1)."},
+{e:"Antrenament",n:239,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ List<Integer> l=Arrays.asList(1,2,2,3,2); System.out.println(Collections.frequency(l,2)); } }",o:["3", "2", "1", "5"],a:0,x:"Valoarea 2 apare de 3 ori."},
+{e:"Antrenament",n:240,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ System.out.println(\"securitate\".length()); } }",o:["10", "9", "11", "secur"],a:0,x:"\"securitate\" are 10 caractere."},
+{e:"Antrenament",n:241,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ Optional<Integer> o=Optional.of(4); System.out.println(o.map(x->x*x).get()); } }",o:["16", "4", "8", "0"],a:0,x:"map aplica x*x pe 4 => 16."},
+{e:"Antrenament",n:242,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ StringBuilder s=new StringBuilder(\"ac\"); s.insert(1,\"b\"); System.out.println(s); } }",o:["abc", "bac", "acb", "ab"],a:0,x:"insert(1,\"b\") pune 'b' la indexul 1 => abc."},
+{e:"Antrenament",n:243,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ int x=8; System.out.println(x%2==0?\"par\":\"impar\"); } }",o:["par", "impar", "8", "true"],a:0,x:"8 e par."},
+{e:"Antrenament",n:244,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ void p(){ cout<<\"A\"; } };\nstruct B:A{ void p(){ cout<<\"B\"; } };\nint main(){ B b; A* pa=&b; pa->p(); b.p(); cout<<endl; }",o:["AB", "BB", "BA", "AA"],a:0,x:"p() NU e virtual => apelul prin A* alege A::p (\"A\"); apelul direct pe b alege B::p (\"B\") => AB."},
+{e:"Antrenament",n:245,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct A{ virtual void p(){ cout<<\"A\"; } };\nstruct B:A{ void p() override { cout<<\"B\"; } };\nint main(){ B b; A* pa=&b; pa->p(); cout<<endl; }",o:["B", "A", "AB", "BA"],a:0,x:"p() e virtual => se apeleaza versiunea reala a obiectului (B)."},
+{e:"Antrenament",n:246,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <cstring>\nusing namespace std;\nint main(){ char s[]=\"A string\"; cout<<sizeof(s)<<\" \"<<strlen(s)<<endl; }",o:["9 8", "8 8", "9 9", "8 9"],a:0,x:"sizeof numara si terminatorul '\\0' (9); strlen numara doar caracterele (8)."},
+{e:"Antrenament",n:247,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct C{ static int n; C(){ n++; } };\nint C::n=0;\nint main(){ C a,b; C c=a; cout<<C::n<<endl; }",o:["2", "3", "1", "0"],a:0,x:"Constructorul de copiere implicit NU apeleaza C(), deci n creste doar pentru a si b => 2."},
+{e:"Antrenament",n:248,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string a=\"John Smith\"; string b=a+\" Jr.\"; cout<<a.length()<<\" \"<<b.length()<<endl; }",o:["10 14", "10 10", "14 14", "10 4"],a:0,x:"\"John Smith\"=10; adaugand \" Jr.\" (4) => 14."},
+{e:"Antrenament",n:249,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nstruct C{ C(){} C(const C&){ cout<<\"K\"; } };\nvoid f(C c){}\nint main(){ C a; f(a); cout<<\".\"<<endl; }",o:["K.", ".", "KK.", "K"],a:0,x:"Transmiterea prin valoare a lui a copiaza obiectul => se apeleaza constructorul de copiere (\"K\"), apoi \".\"."},
+{e:"Antrenament",n:250,s:"C++",q:"Ce afișează următorul program?",c:"#include <iostream>\nusing namespace std;\nint main(){ int y=0; switch((char)(y==0)){ case 1: cout<<\"unu\"; break; case 0: cout<<\"zero\"; break; default: cout<<\"alt\"; } cout<<endl; }",o:["unu", "zero", "alt", "0"],a:0,x:"y==0 e adevarat => (char)1 => intra pe case 1 => \"unu\"."},
+{e:"Antrenament",n:251,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ int a=0x41424344; printf(\"%d\\n\",(char)a); return 0; }",o:["68", "65", "0", "1094861636"],a:0,x:"(char)a pastreaza octetul cel mai putin semnificativ (0x44=68) pe arhitecturi little-endian."},
+{e:"Antrenament",n:252,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\nint main(){ unsigned char v[]={1,2,9}; unsigned char*p=v; *(p+1)=*p+1+p[2]; printf(\"%d %d\\n\", v[1], p[2]); return 0; }",o:["11 9", "2 9", "11 11", "3 9"],a:0,x:"*(p+1)=v[0]+1+v[2]=1+1+9=11 => v[1]=11; p[2] ramane 9."},
+{e:"Antrenament",n:253,s:"C",q:"Ce afișează următorul program?",c:"#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"cyber\"; printf(\"%d %d\\n\",(int)sizeof(s),(int)strlen(s)); return 0; }",o:["6 5", "5 5", "6 6", "5 6"],a:0,x:"sizeof include '\\0' (6); strlen numara doar literele (5)."},
+{e:"Antrenament",n:254,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ new C(); } }\nclass A{ A(){ System.out.print(\"A\"); } }\nclass B extends A{ B(){ System.out.print(\"B\"); } }\nclass C extends B{ C(){ System.out.print(\"C\"); } }",o:["ABC", "CBA", "CAB", "BCA"],a:0,x:"Constructorii claselor de baza ruleaza primii, de sus in jos: A, B, C."},
+{e:"Antrenament",n:255,s:"Java",q:"Ce afișează următorul program?",c:"import java.util.*;\npublic class Main{ public static void main(String[] a){ Map<String,String> m=new HashMap<>(); System.out.println(\"val = \"+m.get(\"x\")); } }",o:["val = null", "val = ", "null", "eroare"],a:0,x:"get pe o cheie inexistenta returneaza null; concatenat cu String => \"val = null\"."},
+{e:"Antrenament",n:256,s:"Java",q:"Ce afișează următorul program?",c:"public class Main{ public static void main(String[] a){ P p1=new P(); P p2=new P(); System.out.println((p1==p2)+\" \"+p1.equals(p2)); } }\nclass P{}",o:["false false", "true true", "false true", "true false"],a:0,x:"Doua obiecte diferite => == e false; equals mostenit din Object e tot referinta => false."},
+{e:"Antrenament",n:257,s:"SQL",q:"Cursoarele implicite în PL/SQL:",c:"",o:["trebuie deschise manual cu OPEN", "au nume definite de utilizator", "sunt deschise și închise automat de Oracle", "stochează informații despre comenzi DDL"],a:2,x:"Cursoarele implicite (SQL%...) sunt gestionate automat de Oracle la fiecare DML — deschise și închise automat."},
+{e:"Antrenament",n:258,s:"SQL",q:"Care este scopul principal al funcției DECODE în Oracle SQL?",c:"",o:["Procesare condițională (de tip IF/CASE)", "Calcularea unei valori agregate", "Conversia unui tip de date", "Sortarea rezultatului"],a:0,x:"DECODE(expr, val1, rez1, ..., default) implementează logică condițională în interogări."},
+{e:"Antrenament",n:259,s:"SQL",q:"Ce returnează un CASE în Oracle când nicio condiție nu e îndeplinită și nu există ELSE?",c:"",o:["0", "NULL", "FALSE", "O eroare"],a:1,x:"Fără ELSE și fără potrivire, CASE returnează NULL."},
+{e:"Antrenament",n:260,s:"SQL",q:"Scopul principal al unei constrângeri FOREIGN KEY este:",c:"",o:["Integritatea referențială între tabele", "Unicitatea valorilor dintr-o coloană", "Creșterea vitezei interogărilor", "Creșterea spațiului de stocare"],a:0,x:"FOREIGN KEY impune ca valorile să existe în cheia referită — integritate între tabele."},
+{e:"Antrenament",n:261,s:"SQL",q:"O constrângere PRIMARY KEY garantează că valorile sunt:",c:"",o:["Distincte și obligatorii (NOT NULL)", "Identice pe coloană", "Dintr-o listă predefinită", "Doar distincte, dar pot fi NULL"],a:0,x:"PRIMARY KEY = UNIQUE + NOT NULL: identifică unic fiecare rând."},
+{e:"Antrenament",n:262,s:"SQL",q:"Instrucțiunea ALTER TABLE poate fi folosită pentru a:",c:"",o:["Insera date în tabel", "Actualiza un rând din tabel", "Crea un tabel nou", "Elimina/adăuga o constrângere într-un tabel existent"],a:3,x:"ALTER TABLE modifică structura (ADD/DROP CONSTRAINT, coloane). INSERT/UPDATE sunt DML, CREATE creează tabelul."},
+{e:"Antrenament",n:263,s:"SQL",q:"Ce distinge o subcerere corelată de una necorelată?",c:"",o:["Nu are acces la datele cererii exterioare", "Se (re)evaluează o dată pentru fiecare rând al cererii exterioare", "Se poate folosi doar cu SELECT", "Se execută o singură dată, la început"],a:1,x:"Subcererea corelată referă coloane din exterior, deci se evaluează logic pentru fiecare rând procesat."},
+{e:"Antrenament",n:264,s:"SQL",q:"Poate o instrucțiune SELECT să apeleze direct o funcție PL/SQL?",c:"",o:["Doar dacă funcția e în altă schemă", "Da, dacă sunt îndeplinite anumite condiții", "Doar dacă funcția modifică tabelele", "Nu, niciodată"],a:1,x:"Da, condiționat: funcție stocată, tip de retur SQL, fără DML pe tabelele interogate (puritate)."},
+{e:"Antrenament",n:265,s:"SQL",q:"Poate o procedură PL/SQL să apeleze o funcție?",c:"",o:["Da", "Nu, niciodată", "Doar dacă funcția nu modifică baza", "Doar dacă accesează aceleași tabele"],a:0,x:"Da, apel uzual în PL/SQL, fără restricții speciale."},
+{e:"Antrenament",n:266,s:"SQL",q:"Care funcție se poate folosi direct cu atribuirea (v := ...) într-un bloc PL/SQL?",c:"",o:["SUM", "COUNT", "NVL", "MAX"],a:2,x:"NVL e funcție single-row. SUM/COUNT/MAX sunt agregate — se folosesc doar în interogări SQL."},
+{e:"Antrenament",n:267,s:"SQL",q:"Interogarea: SELECT last_name FROM emp GROUP BY last_name ORDER BY COUNT(*) DESC;",c:"",o:["Rulează și ordonează după numărul de apariții, descrescător", "Returnează 0 rânduri", "Eșuează, lipsește GROUP BY", "Eșuează, COUNT nu se poate în ORDER BY"],a:0,x:"Cu GROUP BY prezent, COUNT() în ORDER BY este valid — se ordonează grupurile după numărul de rânduri."},
+{e:"Antrenament",n:268,s:"SQL",q:"Un RIGHT JOIN între A (stânga) și B (dreapta):",c:"",o:["Elimină automat duplicatele", "Păstrează toate rândurile din A", "Păstrează toate rândurile din tabelul din dreapta (B)", "Păstrează doar rândurile care se potrivesc"],a:2,x:"RIGHT JOIN păstrează toate rândurile din tabelul din dreapta, chiar și fără potrivire în stânga (NULL-uri)."},
+{e:"Antrenament",n:269,s:"SQL",q:"Ce returnează: SELECT 'x' FROM employees WHERE 1=2; (tabel cu 50 de rânduri)?",c:"",o:["Rulează cu succes și afișează 0 rânduri", "Afișează 50 de valori 'x'", "Eroare: coloana 'x' nu există", "Eroare de sintaxă"],a:0,x:"'x' este literal, sintaxa e validă; condiția 1=2 e mereu falsă → 0 rânduri."},
+{e:"Antrenament",n:270,s:"SQL",q:"NVL(comision, 0) returnează:",c:"",o:["NULL dacă comision este 0", "0 dacă comision este NULL, altfel valoarea lui comision", "Eroare dacă comision este NULL", "Întotdeauna 0"],a:1,x:"NVL(a,b) înlocuiește valoarea NULL a lui a cu b."},
+{e:"Antrenament",n:271,s:"SQL",q:"Diferența dintre TRUNCATE și DELETE (fără WHERE) în Oracle:",c:"",o:["Sunt complet identice", "DELETE nu poate fi anulat (rollback)", "TRUNCATE e DDL, nu se poate face rollback și e mai rapid", "TRUNCATE poate avea clauză WHERE"],a:2,x:"TRUNCATE (DDL) golește tabelul rapid, fără rollback și fără WHERE; DELETE (DML) poate fi anulat."},
+{e:"Antrenament",n:272,s:"SQL",q:"Clauza HAVING:",c:"",o:["Doar sortează rezultatul", "Este sinonimă cu WHERE", "Filtrează rânduri, înainte de grupare", "Filtrează grupuri, după GROUP BY"],a:3,x:"WHERE filtrează rânduri înainte de grupare; HAVING filtrează grupurile rezultate după GROUP BY."},
+{e:"Antrenament",n:273,s:"SQL",q:"ORDER BY fără ASC/DESC sortează implicit:",c:"",o:["Descrescător (DESC)", "Crescător (ASC)", "Aleatoriu", "După cheia primară"],a:1,x:"Implicit, ORDER BY sortează crescător (ASC)."},
+{e:"Antrenament",n:274,s:"SQL",q:"DISTINCT într-un SELECT:",c:"",o:["Numără rândurile", "Elimină rândurile duplicate din rezultat", "Elimină doar valorile NULL", "Sortează rezultatul"],a:1,x:"DISTINCT returnează doar combinațiile unice de valori."}
+];
+const LETTERS = ['a','b','c','d'];
+const YEARS=[...new Set(Q.map(q=>q.e))];
+const EXAMS=[['all','Toate ('+Q.length+')'], ...YEARS.map(y=>[y,/^\d{4}$/.test(y)?'Iulie '+y:y])];
+const SUBJS = ['Toate','C','C++','Java','SQL'];
+let fExam = 'all', fSubj = 'Toate';
+let examMode=false, examSubmitted=false, examSet=[], examTimerId=null, examStart=0, examDuration=0;
+let answers = new Array(Q.length).fill(null);
+const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const subCls = s => s === 'C++' ? 'Cpp' : s;
+function revealed(i){ return examMode ? examSubmitted : (answers[i] !== null); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pickExamSet(){
+  const bySub = s => Q.map((q,i)=>i).filter(i=>Q[i].s===s);
+  const want = [['C',10],['C++',10],['Java',5],['SQL',5]];
+  let set=[];
+  want.forEach(([s,k])=>{ set=set.concat(shuffle(bySub(s)).slice(0,k)); });
+  if(set.length<30){
+    const rest = Q.map((q,i)=>i).filter(i=>!set.includes(i));
+    set=set.concat(shuffle(rest).slice(0,30-set.length));
+  }
+  return shuffle(set).slice(0,30);
+}
+function fmt(s){ if(s<0)s=0; return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function startExam(){
+  if(examMode && !examSubmitted && !confirm('Începi o simulare nouă? Timpul se resetează.')) return;
+  examMode=true; examSubmitted=false; examSet=pickExamSet();
+  examSet.forEach(i=>answers[i]=null);
+  const mins=parseInt((document.getElementById('examMins')||{}).value,10)||90;
+  examDuration=mins*60;
+  document.getElementById('examBar').style.display='block';
+  examStart=Date.now(); clearInterval(examTimerId);
+  const tick=()=>{
+    const rem=examDuration-Math.floor((Date.now()-examStart)/1000);
+    const el=document.getElementById('examTimer');
+    el.textContent=fmt(rem);
+    el.style.color = rem<=300 ? 'var(--bad)' : '';
+    el.style.fontWeight='800';
+    if(rem<=0){ clearInterval(examTimerId); if(!examSubmitted){ submitExam(); alert('Timp expirat! Simularea s-a încheiat automat.'); } }
+  };
+  tick(); examTimerId=setInterval(tick,1000);
+  renderList(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function submitExam(){ examSubmitted=true; clearInterval(examTimerId); const t=document.getElementById('examTimer'); if(t) t.style.color=''; renderList(); window.scrollTo({top:0,behavior:'smooth'}); }
+function exitExam(){ examMode=false; examSubmitted=false; examSet=[]; clearInterval(examTimerId);
+  document.getElementById('examBar').style.display='none'; renderList(); window.scrollTo({top:0,behavior:'smooth'}); }
+function buildToolbar(){
+  document.getElementById('examTabs').innerHTML = EXAMS.map(([v,l]) =>
+    `<button class="tab ${fExam===v?'on':''}" onclick="setExam('${v}')">${l}</button>`).join('');
+  document.getElementById('subjChips').innerHTML = SUBJS.map(s =>
+    `<button class="chip ${fSubj===s?'on':''}" onclick="setSubj('${s}')">${s}</button>`).join('');
+}
+function setExam(v){ fExam=v; buildToolbar(); renderList(); }
+function setSubj(v){ fSubj=v; buildToolbar(); renderList(); }
+function visible(i){
+  if(examMode) return examSet.includes(i);
+  const q = Q[i];
+  return (fExam==='all' || q.e===fExam) && (fSubj==='Toate' || q.s===fSubj);
+}
+function renderList(){
+  const list = document.getElementById('list');
+  let html = '';
+  Q.forEach((q,i) => {
+    if(!visible(i)) return;
+    const done = revealed(i);
+    const isOk = done && answers[i] === q.a;
+    html += `<article class="qcard" id="q${i}">
+      <div class="qhead">
+        <span class="qnum">${i+1}.</span>
+        <span class="badge b-exam">${/^\d{4}$/.test(q.e)?'Iulie '+q.e+' · Q'+q.n:q.e+' · #'+q.n}</span>
+        <span class="badge b-${subCls(q.s)}">${q.s}</span>
+      </div>
+      <div class="qtext">${esc(q.q)}</div>
+      ${q.f ? `<div class="filenote">${esc(q.f)}</div>` : ''}
+      ${q.c ? `<pre class="code">${esc(q.c)}</pre>` : ''}
+      <div class="opts">
+        ${q.o.map((opt,j) => {
+          let cls = 'opt';
+          if(done){
+            if(j === q.a) cls += ' correct';
+            else if(j === answers[i]) cls += ' wrong';
+            else cls += ' dim';
+          }
+          if(!done && answers[i]===j) cls += ' chosen';
+          return `<button class="${cls}" ${done?'disabled':''} onclick="pick(${i},${j})">
+            <span class="lt">${LETTERS[j]}.</span><span>${esc(opt)}</span></button>`;
+        }).join('')}
+      </div>
+      <div class="exp ${done ? (isOk?'':'bad') : ''} ${done?'show':''}">
+        ${done ? `<span class="verdict" style="color:var(--${isOk?'ok':'bad'})">
+          ${isOk ? '✓ Corect' : '✗ Greșit — corect: '+LETTERS[q.a]+')'}  ·  răspuns oficial: ${LETTERS[q.a]})</span>${esc(q.x)}` : ''}
+      </div>
+    </article>`;
+  });
+  list.innerHTML = html || '<div class="empty">Nicio întrebare pentru filtrele alese.</div>';
+  renderSheet(); renderScore();
+}
+function pick(i,j){
+  if(revealed(i)) return;
+  answers[i] = j;
+  renderList();
+  const el = document.getElementById('q'+i);
+  if(el) el.scrollIntoView({block:'nearest'});
+}
+function renderSheet(){
+  const grids=document.getElementById('sheetGrids');
+  if(examMode){
+    let html='<div class="grp"><span>Simulare (30)</span><div class="bubbles">';
+    examSet.forEach((qi,k)=>{
+      let cls='bub';
+      if(examSubmitted && answers[qi]!==null) cls+= (answers[qi]===Q[qi].a?' ok':' bad');
+      else if(answers[qi]!==null) cls+=' ans';
+      html+='<div class="'+cls+'" title="Întrebarea '+(qi+1)+'" onclick="goTo('+qi+')">'+(k+1)+'</div>';
+    });
+    grids.innerHTML=html+'</div></div>'; return;
+  }
+  const groups=[...new Set(Q.map(q=>q.e))].map(e=>[e,/^\d{4}$/.test(e)?'Iulie '+e:e]);
+  let html='';
+  groups.forEach(([e,label])=>{
+    html+='<div class="grp"><span>'+label+'</span><div class="bubbles">';
+    Q.forEach((q,i)=>{
+      if(q.e!==e) return;
+      let cls='bub';
+      if(answers[i]!==null) cls+= (answers[i]===q.a?' ok':' bad');
+      html+='<div class="'+cls+'" title="Întrebarea '+(i+1)+'" onclick="goTo('+i+')">'+q.n+'</div>';
+    });
+    html+='</div></div>';
+  });
+  grids.innerHTML=html;
+}
+function goTo(i){
+  if(!visible(i)){ fExam='all'; fSubj='Toate'; buildToolbar(); renderList(); }
+  const el = document.getElementById('q'+i);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function renderScore(){
+  const sb=document.getElementById('scoreBox'), nb=document.getElementById('notaBox');
+  if(examMode){
+    const ans=examSet.filter(i=>answers[i]!==null).length;
+    if(!examSubmitted){
+      sb.innerHTML='Simulare · '+ans+'/'+examSet.length+' răspunse';
+      nb.textContent='Simulare în curs…';
+      document.getElementById('examProgress').textContent=ans+'/'+examSet.length+' răspunse';
+      return;
+    }
+    const ok=examSet.reduce((s,i)=>s+(answers[i]===Q[i].a?1:0),0);
+    sb.innerHTML='<b>'+ok+' ✓</b> · <i>'+(examSet.length-ok)+' ✗</i> · '+examSet.length+' întrebări';
+    nb.textContent=ok+' × 3p = '+(ok*3)+'p  ('+Math.round(ok/examSet.length*100)+'%)';
+    document.getElementById('examProgress').textContent='REZULTAT: '+ok+'/'+examSet.length;
+    return;
+  }
+  const done = answers.filter(a => a!==null).length;
+  const ok = answers.reduce((s,a,i) => s + (a===Q[i].a ? 1 : 0), 0);
+  sb.innerHTML = `<b>${ok} ✓</b> · <i>${done-ok} ✗</i> · ${Q.length - done} rămase`;
+  nb.textContent = `${ok} × 3p = ${ok*3}p` + (done ? `  (${Math.round(ok/done*100)}%)` : '');
+}
+function resetAll(){
+  if(answers.some(a => a!==null) && !confirm('Ștergi toate răspunsurile?')) return;
+  answers = new Array(Q.length).fill(null);
+  renderList();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+buildToolbar();
+renderList();
+</script>
+</body>
+</html>
